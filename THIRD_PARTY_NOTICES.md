@@ -3,6 +3,7 @@
 ## Analyzovaný projekt
 
 - Název: RAM Guard
+- Vývojář dle upstream dokumentace: **Spankycze** (uvedeno v upstream `PRIVACY.md`; nejde o naše prohlášení o držiteli všech práv)
 - Upstream: <https://github.com/Spankycze/RAM-Guard>
 - Zkoumaný release: `v14.5.237`
 - Veřejný doklad release: <https://github.com/Spankycze/RAM-Guard/releases/tag/v14.5.237>

@@ -13,7 +13,15 @@ _MARKDOWN_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 _WINDOWS_PATH = re.compile(r"(?<![\w+.-])[A-Za-z]:[\\/](?!/)")
 _SKIPPED_PARTS = {".git", ".superpowers", "__pycache__"}
 _FORBIDDEN_SUFFIXES = {".exe", ".dll", ".rsrc", ".js", ".css", ".html"}
-_TEXT_SUFFIXES = {".md", ".json", ".py", ".txt"}
+_ALLOWED_TEXT_SUFFIXES = {".md", ".json", ".py", ".txt"}
+_ALLOWED_EXTENSIONLESS_NAMES = {"LICENSE", "COPYING", "NOTICE", ".gitignore"}
+_ABSOLUTE_CLAIMS = (
+    re.compile(r"\bRAM Guard nikdy nečte (?:uložená )?hesla\b", re.IGNORECASE),
+    re.compile(r"\bKick se (?:určitě|vždy) (?:ne)?aktivuje\b", re.IGNORECASE),
+    re.compile(r"\bRAM Guard vypíná (?:Windows )?Defender\b(?![“”\"'])", re.IGNORECASE),
+    re.compile(r"\bOdinstalace (?:kompletně )?(?:vše|všechno) odstraní\b", re.IGNORECASE),
+    re.compile(r"\bKilo AI \(opt-in", re.IGNORECASE),
+)
 
 
 def _iter_files(root: Path):
@@ -84,6 +92,9 @@ def _validate_links(path: Path, relative: Path, text: str, root: Path, errors: l
                 except UnicodeDecodeError:
                     errors.append(f"{relative.as_posix()}: fragment target is not text -> {target}")
                     continue
+                except OSError as error:
+                    errors.append(f"{relative.as_posix()}: read error -> {target}: {error}")
+                    continue
             else:
                 linked_slugs = slugs
             if fragment not in linked_slugs:
@@ -94,27 +105,45 @@ def validate_repository(root: Path) -> list[str]:
     """Return human-readable validation errors for a public repository."""
 
     root = Path(root).resolve()
+    if not root.exists():
+        return [f"{root.as_posix()}: repository does not exist"]
+    if not root.is_dir():
+        return [f"{root.as_posix()}: repository is not a directory"]
+
     errors: list[str] = []
-    for path, relative in _iter_files(root):
-        display_path = relative.as_posix()
-        if ".tools" in relative.parts or path.suffix.lower() in _FORBIDDEN_SUFFIXES:
-            errors.append(f"{display_path}: forbidden upstream artifact")
-        if path.suffix.lower() not in _TEXT_SUFFIXES:
-            continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except UnicodeDecodeError:
-            errors.append(f"{display_path}: expected UTF-8 text")
-            continue
-        if _WINDOWS_PATH.search(text):
-            errors.append(f"{display_path}: local path is not allowed")
-        if path.suffix.lower() == ".md":
-            _validate_links(path, relative, text, root, errors)
-        elif path.suffix.lower() == ".json":
+    try:
+        for path, relative in _iter_files(root):
+            display_path = relative.as_posix()
+            suffix = path.suffix.lower()
+            is_allowed_text = suffix in _ALLOWED_TEXT_SUFFIXES or path.name in _ALLOWED_EXTENSIONLESS_NAMES
+            if ".tools" in relative.parts or suffix in _FORBIDDEN_SUFFIXES:
+                errors.append(f"{display_path}: forbidden upstream artifact")
+                continue
+            if not is_allowed_text:
+                errors.append(f"{display_path}: unapproved public file type (review required)")
+                continue
             try:
-                json.loads(text)
-            except json.JSONDecodeError as error:
-                errors.append(f"{display_path}: invalid JSON at {error.lineno}:{error.colno}")
+                text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                errors.append(f"{display_path}: expected UTF-8 text")
+                continue
+            except OSError as error:
+                errors.append(f"{display_path}: read error: {error}")
+                continue
+            if _WINDOWS_PATH.search(text):
+                errors.append(f"{display_path}: local path is not allowed")
+            if suffix == ".md":
+                for pattern in _ABSOLUTE_CLAIMS:
+                    if pattern.search(text):
+                        errors.append(f"{display_path}: unsupported absolute claim: {pattern.pattern}")
+                _validate_links(path, relative, text, root, errors)
+            elif suffix == ".json":
+                try:
+                    json.loads(text)
+                except json.JSONDecodeError as error:
+                    errors.append(f"{display_path}: invalid JSON at {error.lineno}:{error.colno}")
+    except OSError as error:
+        errors.append(f"{root.as_posix()}: read error: {error}")
     return errors
 
 

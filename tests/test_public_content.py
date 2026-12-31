@@ -310,6 +310,16 @@ class PublicContentTests(unittest.TestCase):
         ):
             self.assertTrue((REPOSITORY / relative_path).is_file(), relative_path)
 
+    def test_kilo_ai_is_not_labeled_opt_in_without_evidence(self):
+        text = self.read_public_file("README.md").lower()
+        self.assertNotIn("kilo ai (opt-in", text)
+        self.assertIn("aktivace za běhu neověřena", text)
+
+    def test_third_party_notice_identifies_documented_developer(self):
+        text = self.read_public_file("THIRD_PARTY_NOTICES.md").lower()
+        self.assertIn("vývojář dle upstream dokumentace", text)
+        self.assertIn("spankycze", text)
+
 
 if __name__ == "__main__":
     unittest.main()

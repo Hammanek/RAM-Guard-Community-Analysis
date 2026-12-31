@@ -27,7 +27,7 @@ Doplněk <───────── Native Messaging ──────┤
                                           │
         ┌─────────────────────────────────┼─────────────────────────┐
         │                                 │                         │
-Windows procesy/registry/profilů    GitHub updater            Kilo AI (opt-in funkce)
+Windows procesy/registry/profilů    GitHub updater            Kilo AI – návrhy HOSTS domén; aktivace za běhu neověřena
 working-set trim/detekce            stahování + SHA-256        návrhy HOSTS domén
 
 Doplněk: karty/navigace/storage/ChatGPT/schránka/prewarm
