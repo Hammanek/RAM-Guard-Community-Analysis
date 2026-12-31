@@ -168,6 +168,57 @@ class PublicContentTests(unittest.TestCase):
         ):
             self.assertIn(expected, text)
 
+    def test_extension_doc_covers_beyond_chatgpt_behavior(self):
+        text = self.read_public_file("docs/05-chatgpt-doplnak.md")
+        lower = text.lower()
+        for expected in (
+            "https://*/*",
+            "http://*/*",
+            "chatgpt",
+            "twitch",
+            "youtube",
+            "všechny karty",
+            "originy navigací",
+            "posledních pět",
+            "storage.session",
+            "20 minut",
+            "90 sekund",
+            "agregovaný stav",
+            "security-report",
+            "hostname",
+            "opt-in",
+            "45 sekund",
+            "shrnutí konverzace",
+            "schránky",
+            "22 000 znaků",
+            "32 chatů",
+            "prewarm",
+            "management",
+            "declarativenetrequest",
+            "discard",
+            "freeze",
+        ):
+            self.assertIn(expected, lower)
+
+    def test_extension_doc_preserves_bounded_negative_findings(self):
+        text = self.read_public_file("docs/05-chatgpt-doplnak.md")
+        lower = text.lower()
+        for expected in (
+            "formdirty",
+            "pouze boolean",
+            "prohledaných zdrojích",
+            "webSocket".lower(),
+            "sendbeacon",
+            "kick",
+            "aktivní injekce",
+            "nebyla nalezena",
+            "výchozím stavu",
+            "nebylo nalezeno",
+        ):
+            self.assertIn(expected, lower)
+        self.assertNotIn("žádná síťová komunikace neexistuje", lower)
+        self.assertNotIn("žádná citlivá data se nikam neposílají", lower)
+
 
 if __name__ == "__main__":
     unittest.main()
