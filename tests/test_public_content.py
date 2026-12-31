@@ -113,6 +113,61 @@ class PublicContentTests(unittest.TestCase):
         ):
             self.assertIn(expected, lower)
 
+    def test_privacy_doc_preserves_detection_boundaries(self):
+        text = self.read_public_file("docs/04-soukromi-a-sitova-komunikace.md")
+        lower = text.lower()
+        for expected in ("cookies.sqlite", "logins.json", "RmRegisterResources", "RmGetList"):
+            self.assertIn(expected, text)
+        for expected in (
+            "pid",
+            "obsah databází",
+            "nebylo potvrzeno vypínání windows defenderu",
+            "disableantispyware",
+            "disablerealtimemonitoring",
+            "hosts",
+            "127.0.0.1:8877",
+            "ram guard ca",
+            "výchozí aktivace",
+            "nebyla prokázána",
+        ):
+            self.assertIn(expected, lower)
+
+    def test_network_doc_names_real_external_paths(self):
+        text = self.read_public_file("docs/04-soukromi-a-sitova-komunikace.md")
+        lower = text.lower()
+        for expected in (
+            "api.github.com/repos",
+            "sha-256",
+            "authenticode",
+            "runas --silent",
+            "ai-gateway.kilo.ai",
+            "post /api/v1/chat/completions",
+            "upstage/solar-mini-4-5-free",
+            "temperature",
+            "0,2",
+            "max_tokens",
+            "900",
+            "dynamická část promptu",
+            "nebyla plně rekonstruována",
+        ):
+            self.assertIn(expected, lower)
+
+    def test_claims_table_preserves_bounded_negative_findings(self):
+        text = self.read_public_file("docs/06-tvrzeni-vs-pozorovani.md").lower()
+        for expected in (
+            "100 % lokálně",
+            "pouze chatgpt",
+            "žádné zásahy",
+            "optimalizace ram",
+            "github",
+            "kilo",
+            "prewarm",
+            "v analyzovaných cestách",
+            "neškodnost",
+            "nebyl spuštěn",
+        ):
+            self.assertIn(expected, text)
+
 
 if __name__ == "__main__":
     unittest.main()
