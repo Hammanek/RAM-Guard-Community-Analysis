@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "project": "RAM-Guard-Community-Analysis",
+  "unofficial": true,
+  "analyzed_version": "v14.5.237",
+  "repository_head": "98264ad",
+  "analyzed_date": "2026-12-31",
+  "upstream": "https://github.com/Spankycze/RAM-Guard",
+  "artifacts": [
+    {
+      "name": "RAM_Guard_Setup.exe",
+      "public_label": "Instalátor",
+      "size_bytes": 16463872,
+      "sha256": "d7421d155c409e932cbb4853a03418ced2bace02ee4cb279aba46447f2e26f76",
+      "release_url": "https://github.com/Spankycze/RAM-Guard/releases/tag/v14.5.237"
+    },
+    {
+      "name": "resource-101.exe",
+      "public_label": "Rust runtime uložený v PE prostředku 101",
+      "size_bytes": 1505280,
+      "sha256": "047e6ea4845d34a80ee5b747d03b8cad6aaac822fdbd8a0a6bde6d12cb8051d6",
+      "release_url": "https://github.com/Spankycze/RAM-Guard/releases/tag/v14.5.237"
+    },
+    {
+      "name": "resource-187.exe",
+      "public_label": "Rune UI uložené v PE prostředku 187",
+      "size_bytes": 30418432,
+      "sha256": "5993f11ec12131f2f7614e25f34c395b8294c751ff98fa978f7e74b8c824de3b",
+      "release_url": "https://github.com/Spankycze/RAM-Guard/releases/tag/v14.5.237"
+    }
+  ],
+  "analysis_coverage": {
+    "installer": {
+      "selected": 1341,
+      "written": 1107,
+      "external": 234,
+      "failed": 0
+    },
+    "runtime": {
+      "selected": 2081,
+      "written": 1780,
+      "external": 287,
+      "failed": 14
+    }
+  }
+}

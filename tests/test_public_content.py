@@ -1,0 +1,94 @@
+import json
+import unittest
+from pathlib import Path
+
+
+REPOSITORY = Path(__file__).resolve().parents[1]
+
+
+class PublicContentTests(unittest.TestCase):
+    def read_public_file(self, relative_path):
+        path = REPOSITORY / relative_path
+        self.assertTrue(path.is_file(), f"Missing public file: {relative_path}")
+        return path.read_text(encoding="utf-8")
+
+    def test_release_identity_and_artifacts(self):
+        data = json.loads(self.read_public_file("evidence/release-v14.5.237.json"))
+
+        self.assertEqual(data["schema_version"], 1)
+        self.assertEqual(data["project"], "RAM-Guard-Community-Analysis")
+        self.assertTrue(data["unofficial"])
+        self.assertEqual(data["analyzed_version"], "v14.5.237")
+        self.assertEqual(data["repository_head"], "98264ad")
+        self.assertEqual(data["analyzed_date"], "2026-12-31")
+        self.assertEqual(data["upstream"], "https://github.com/Spankycze/RAM-Guard")
+
+        expected_artifacts = [
+            (
+                "RAM_Guard_Setup.exe",
+                16463872,
+                "d7421d155c409e932cbb4853a03418ced2bace02ee4cb279aba46447f2e26f76",
+            ),
+            (
+                "resource-101.exe",
+                1505280,
+                "047e6ea4845d34a80ee5b747d03b8cad6aaac822fdbd8a0a6bde6d12cb8051d6",
+            ),
+            (
+                "resource-187.exe",
+                30418432,
+                "5993f11ec12131f2f7614e25f34c395b8294c751ff98fa978f7e74b8c824de3b",
+            ),
+        ]
+        actual_artifacts = [
+            (artifact["name"], artifact["size_bytes"], artifact["sha256"])
+            for artifact in data["artifacts"]
+        ]
+        self.assertEqual(actual_artifacts, expected_artifacts)
+        for artifact in data["artifacts"]:
+            self.assertIn("public_label", artifact)
+            self.assertEqual(
+                artifact["release_url"],
+                "https://github.com/Spankycze/RAM-Guard/releases/tag/v14.5.237",
+            )
+
+        self.assertEqual(
+            data["analysis_coverage"],
+            {
+                "installer": {"selected": 1341, "written": 1107, "external": 234, "failed": 0},
+                "runtime": {"selected": 2081, "written": 1780, "external": 287, "failed": 14},
+            },
+        )
+
+    def test_overview_and_install_doc_cover_actual_behavior(self):
+        overview = self.read_public_file("docs/01-co-program-dela.md")
+        for expected in (
+            "EmptyWorkingSet",
+            "Restart Manager",
+            "adblock",
+            "proxy",
+            "Native Messaging",
+            "Kilo Gateway",
+            "statické analýzy",
+        ):
+            self.assertIn(expected, overview)
+
+        install = self.read_public_file("docs/02-instalace-a-beh-na-pozadi.md").lower()
+        for expected in (
+            "requireadministrator",
+            "program files",
+            "currentversion\\run",
+            "--backgroundshort",
+            "com.ramguard.bridge",
+            "native messaging",
+            "notsigned",
+            "neprozkouman",
+        ):
+            self.assertIn(expected, install)
+        for cleanup_area in ("host", "proxy", "ca", "native messaging"):
+            self.assertIn(cleanup_area, install)
+        self.assertNotIn("odinstalace byla ověřena", install)
+
+
+if __name__ == "__main__":
+    unittest.main()
