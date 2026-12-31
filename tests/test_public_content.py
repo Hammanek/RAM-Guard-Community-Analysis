@@ -89,6 +89,30 @@ class PublicContentTests(unittest.TestCase):
             self.assertIn(cleanup_area, install)
         self.assertNotIn("odinstalace byla ověřena", install)
 
+    def test_memory_doc_separates_measurement_from_proven_benefit(self):
+        text = self.read_public_file("docs/03-pamet-a-procesy.md")
+        lower = text.lower()
+
+        for expected in (
+            "EmptyWorkingSet",
+            "OpenProcess(0x1100)",
+            "PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_SET_QUOTA",
+            "GetProcessMemoryInfo",
+            "GetCurrentProcess",
+            "TerminateProcess",
+        ):
+            self.assertIn(expected, text)
+        for expected in (
+            "před a po",
+            "uvolněno",
+            "page fault",
+            "skutečný přínos nebyl měřen",
+            "nebyl plně zmapován",
+            "nezaručuje zrychlení",
+            "learn.microsoft.com/en-us/windows/win32/api/psapi/nf-psapi-emptyworkingset",
+        ):
+            self.assertIn(expected, lower)
+
 
 if __name__ == "__main__":
     unittest.main()
