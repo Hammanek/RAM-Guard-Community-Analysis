@@ -219,6 +219,97 @@ class PublicContentTests(unittest.TestCase):
         self.assertNotIn("žádná síťová komunikace neexistuje", lower)
         self.assertNotIn("žádná citlivá data se nikam neposílají", lower)
 
+    def test_readme_is_unofficial_and_links_all_chapters(self):
+        text = self.read_public_file("README.md")
+        lower = text.lower()
+        for expected in (
+            "neoficiální",
+            "v14.5.237",
+            "requireadministrator",
+            "autostart",
+            "emptyworkingset",
+            "github",
+            "kilo",
+            "prewarm",
+            "twitch",
+            "youtube",
+            "native messaging",
+            "není důkaz neškodnosti",
+        ):
+            self.assertIn(expected, lower)
+        chapters = (
+            "docs/01-co-program-dela.md",
+            "docs/02-instalace-a-beh-na-pozadi.md",
+            "docs/03-pamet-a-procesy.md",
+            "docs/04-soukromi-a-sitova-komunikace.md",
+            "docs/05-chatgpt-doplnak.md",
+            "docs/06-tvrzeni-vs-pozorovani.md",
+            "docs/07-metodika-a-meze.md",
+            "docs/08-rekonstrukce-a-licence.md",
+        )
+        for chapter in chapters:
+            self.assertEqual(text.count(f"]({chapter})"), 1, chapter)
+        self.assertEqual(text.count("](evidence/release-v14.5.237.json)"), 1)
+
+    def test_methodology_has_actual_coverage_and_execution_limits(self):
+        text = self.read_public_file("docs/07-metodika-a-meze.md").lower()
+        for expected in (
+            "rgc1",
+            "lzms",
+            "1 341",
+            "1 107",
+            "234",
+            "0 selhání",
+            "2 081",
+            "1 780",
+            "287",
+            "14 selhání",
+            "nebyl spuštěn žádný instalátor",
+            "žádný antivirový verdikt",
+            "nebyla nahrána",
+            "negativní nález",
+            "prokázaná absence",
+            "není původní zdrojový kód",
+        ):
+            self.assertIn(expected, text)
+
+    def test_reconstruction_doc_preserves_legal_and_build_boundaries(self):
+        text = self.read_public_file("docs/08-rekonstrukce-a-licence.md").lower()
+        for expected in (
+            "pseudokód",
+            "není připravený ke kompilaci",
+            "cargo.toml",
+            "cargo.lock",
+            "30 418 432",
+            "rune ui",
+            "nebylo dekompilováno",
+            "license",
+            "copying",
+            "notice",
+            "autor",
+            "cc by 4.0",
+            "přispěvatelé projektu ram-guard-community-analysis",
+            "pouze na nový vlastní obsah",
+        ):
+            self.assertIn(expected, text)
+
+    def test_all_planned_public_files_exist(self):
+        for relative_path in (
+            "README.md",
+            "LICENSE",
+            "THIRD_PARTY_NOTICES.md",
+            "docs/01-co-program-dela.md",
+            "docs/02-instalace-a-beh-na-pozadi.md",
+            "docs/03-pamet-a-procesy.md",
+            "docs/04-soukromi-a-sitova-komunikace.md",
+            "docs/05-chatgpt-doplnak.md",
+            "docs/06-tvrzeni-vs-pozorovani.md",
+            "docs/07-metodika-a-meze.md",
+            "docs/08-rekonstrukce-a-licence.md",
+            "evidence/release-v14.5.237.json",
+        ):
+            self.assertTrue((REPOSITORY / relative_path).is_file(), relative_path)
+
 
 if __name__ == "__main__":
     unittest.main()
