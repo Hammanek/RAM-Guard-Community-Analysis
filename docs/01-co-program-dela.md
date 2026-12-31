@@ -7,7 +7,7 @@ Tato kapitola vychází z **statické analýzy verze v14.5.237**. Nebyl spuště
 ## Hlavní části
 
 - **Instalátor** obsahuje vlastní zabalené PE prostředky `RGC1`. Ty jsou podle ověřeného formátu komprimované algoritmem LZMS.
-- **Rust runtime** hlídá procesy, pracovní sadu paměti a nastavení aplikace. Ukazuje tedy jde o skutečný systémový démon, nikoli jen kosmetický přehled.
+- **Rust runtime** hlídá procesy, pracovní sadu paměti a nastavení aplikace. Ukazuje to, že jde o skutečný systémový démon, nikoli jen kosmetický přehled.
 - **Rune UI** je samostatná nativní aplikace pro ovládání démona. Komunikace používá lokální HTTP IPC.
 - **Doplněk** spojuje prohlížeč s runtime přes Native Messaging. Doplněk doprovázející ChatGPT má navíc vlastní rozsáhlé úpravy stránek a karet.
 

@@ -23,7 +23,7 @@ Přesné názvy, velikosti a SHA-256 tří hlavních EXE artefaktů jsou v [rele
 | Instalátor | 1 341 | 1 107 | 234 | 0 selhání |
 | Rust runtime | 2 081 | 1 780 | 287 | 14 selhání |
 
-Toto je rozsah vygenerovaného pseudokódu, **není původní zdrojový kód ani automaticky reknstruovatelný build**. Rune UI o velikosti 30 418 432 B nebylo dekompilováno. Runtime měl odkazy na PDB, ale původní ladící symboly a typy nebyly dostupné. Absence úplného dependency/build grafu je jedním z důvodů, proč nelze slíbit funkční rekompilaci.
+Toto je rozsah vygenerovaného pseudokódu, **není původní zdrojový kód ani automaticky rekonstruovatelný build**. Rune UI o velikosti 30 418 432 B nebylo dekompilováno. Runtime měl odkazy na PDB, ale původní ladící symboly a typy nebyly dostupné. Absence úplného dependency/build grafu je jedním z důvodů, proč nelze slíbit funkční rekompilaci.
 
 ## Co nebylo provedeno
 

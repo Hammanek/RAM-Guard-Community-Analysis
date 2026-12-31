@@ -25,7 +25,7 @@ Doplněk také:
 
 Podle pravidel může doplněk neaktivní karty zmrazit nebo zahodit (discard/freeze). Kód obsahuje ochranu aktivních a připnutých karet, karet se zvukem, kamerou/mikrofonem, stahováním, streamem a řady důkazů rozpracované práce.
 
-Posledních pět skutečně uvolněných karet ukládá s plnou URL do `storage.session` s TTL **20 minut**. Tyto mechanismy mají ochraná pravidla, ale mění stav karet i mimo ChatGPT. Uživatel by je proto neměl podceňovat podle názvu doplňku.
+Posledních pět skutečně uvolněných karet ukládá s plnou URL do `storage.session` s TTL **20 minut**. Tyto mechanismy mají ochranná pravidla, ale mění stav karet i mimo ChatGPT. Uživatel by je proto neměl podceňovat podle názvu doplňku.
 
 ## Native Messaging s desktopovým EXE
 

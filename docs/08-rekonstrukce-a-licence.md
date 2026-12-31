@@ -32,7 +32,7 @@ To je nový vývoj a ověřovací projekt, nikoli jednoduchý příkaz `cargo bu
 
 Upstream při analýze neobsahoval obvyklé soubory `LICENSE`, `LICENCE`, `COPYING` ani `NOTICE`. Veřejně dostupná binárka ani zdroj doplňku sám o sobě neposkytuje jednoznačnou licenci na distribuci původního či dekompilovaného kódu.
 
-Před publikací odvozeného kódu, upravené aplikace nebo původních assetů je nutné oslovit **autora projektu** a vyjasnit práva v držitele. Nejlepší podklad pro funkční rekonstrukci by bylo poskytnutí původních zdrojů/build skriptů. Tato poznámka není individuální právní poradenství, ale záměrná hranice tohoto dokumentačního repo.
+Před publikací odvozeného kódu, upravené aplikace nebo původních assetů je nutné oslovit **autora projektu** a vyjasnit práva s držitelem práv. Nejlepší podklad pro funkční rekonstrukci by bylo poskytnutí původních zdrojů/build skriptů. Tato poznámka není individuální právní poradenství, ale záměrná hranice tohoto dokumentačního repo.
 
 Repo proto neobsahuje:
 
